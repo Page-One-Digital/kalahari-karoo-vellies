@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#16100C" />
+  <title>Kalahari &amp; Karoo — Handstitched South African Vellies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & BASE STYLES
+       Warm stone ground (#F5F2ED), crisp card surfaces (#FFFFFF), deep charcoal
+       ink (#16100C / #151515), and hairline borders (#E2DCD2).
+       ========================================================================= */
+    :root {
+      --bg: #F5F2ED;
+      --surface: #FFFFFF;
+      --surface-alt: #ECE6DC;
+      --ink: #151515;
+      --ink-soft: #3B3935;
+      --muted: #6A665F;
+      --line: #E2DCD2;
+      --line-dark: #2B2B29;
+      --radius: 6px;
+      --radius-sm: 4px;
+      --container: 1240px;
+      --transition: 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================================
+       2. ANNOUNCEMENT BAR
+       ========================================================================= */
+    .announcement-bar {
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+    }
+
+    .announcement-bar__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .announcement-bar__text {
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .announcement-bar__btn {
+      background: transparent;
+      border: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 15px;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+      transition: color var(--transition), background-color var(--transition);
+    }
+
+    .announcement-bar__btn:hover {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* =========================================================================
+       3. STICKY HEADER, SEARCH DRAWER & MOBILE NAV
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(245, 242, 237, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 70px;
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-logo__name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-logo__sub {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .nav-list {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      gap: 18px;
+    }
+
+    @media (min-width: 1080px) {
+      .nav-list {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 2px;
+      border-bottom: 1.5px solid transparent;
+      white-space: nowrap;
+      transition: border-color var(--transition);
+    }
+
+    .nav-link:hover {
+      border-bottom-color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 11px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--surface);
+      border-color: var(--line);
+    }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .mobile-menu-toggle {
+      display: inline-flex;
+    }
+
+    @media (min-width: 1080px) {
+      .mobile-menu-toggle {
+        display: none;
+      }
+    }
+
+    .search-drawer {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+
+    .search-drawer[hidden] {
+      display: none;
+    }
+
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      font-size: 14px;
+    }
+
+    .mobile-nav {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 20px 20px;
+    }
+
+    .mobile-nav[hidden] {
+      display: none;
+    }
+
+    .mobile-nav__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+
+    .mobile-nav__link {
+      display: block;
+      padding: 11px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================================================
+       4. BUTTONS
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ink);
+      background-color: var(--ink);
+      color: #FFFFFF;
+      white-space: nowrap;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .btn:hover {
+      background-color: #2B2B29;
+      border-color: #2B2B29;
+    }
+
+    .btn--light {
+      background-color: #FFFFFF;
+      color: var(--ink);
+      border-color: #FFFFFF;
+    }
+
+    .btn--light:hover {
+      background-color: var(--bg);
+      border-color: var(--bg);
+    }
+
+    .btn--outline {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn--outline:hover {
+      background-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn--ghost-light {
+      background-color: rgba(22, 16, 12, 0.52);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    .btn--ghost-light:hover {
+      background-color: #FFFFFF;
+      color: var(--ink);
+      border-color: #FFFFFF;
+    }
+
+    .btn--sm {
+      padding: 9px 14px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    /* =========================================================================
+       5. HERO SECTION (CLEAN SINGLE-COLUMN STAGE + DARK LEATHER GRADIENT)
+       ========================================================================= */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 430px;
+      padding: 56px 0;
+      background-color: #2B1E14;
+      background-image:
+        linear-gradient(180deg, rgba(22, 16, 12, 0.72), rgba(22, 16, 12, 0.86)),
+        radial-gradient(circle at 82% 24%, rgba(158, 108, 66, 0.28), transparent 55%),
+        linear-gradient(135deg, #2D1F15 0%, #1B130D 100%);
+      color: #FFFFFF;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        min-height: 470px;
+        padding: 68px 0;
+      }
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      max-width: 660px;
+    }
+
+    .hero__eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.84);
+      margin: 0 0 12px;
+    }
+
+    .hero__title {
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0 0 16px;
+    }
+
+    .hero__copy {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0 0 26px;
+      max-width: 580px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       6. 4-COLUMN TRUST STRIP (1 / 2 / 4 RESPONSIVE GRID, ZERO COLLISION)
+       ========================================================================= */
+    .trust-bar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+    }
+
+    .trust-bar__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .trust-bar__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .trust-bar__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+      }
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .trust-item__dot {
+      width: 8px;
+      height: 8px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .trust-item__title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 0 0 3px;
+      line-height: 1.35;
+    }
+
+    .trust-item__desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       7. SECTION HEADERS & SHARED LAYOUT
+       ========================================================================= */
+    .section {
+      padding: 56px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 72px 0;
+      }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-header__title {
+      font-size: clamp(20px, 2.4vw, 25px);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .section-header__rule {
+      width: 36px;
+      height: 1px;
+      background-color: var(--ink);
+      opacity: 0.28;
+      border: 0;
+      margin: 14px auto 0;
+    }
+
+    .section-header__sub {
+      max-width: 620px;
+      margin: 12px auto 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       8. SHOP BY COLLECTION GRID
+       ========================================================================= */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .category-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .category-card {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .category-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .category-card:hover .category-card__img {
+      transform: scale(1.04);
+    }
+
+    .category-card__scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 45%, rgba(21, 21, 21, 0.84) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      color: #FFFFFF;
+    }
+
+    .category-card__label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 3px;
+      line-height: 1.3;
+    }
+
+    .category-card__meta {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.35;
+    }
+
+    /* =========================================================================
+       9. FILTER BAR, AVAILABILITY TABS & 8-ITEM PRODUCT GRID
+       ========================================================================= */
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 13px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--ink);
+    }
+
+    .filter-pill.is-active {
+      background-color: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .dispatch-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dispatch-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dispatch-tab {
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background-color: transparent;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    .dispatch-tab.is-active {
+      background-color: var(--surface-alt);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fit-link-btn {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: border-color var(--transition);
+    }
+
+    .fit-link-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .sort-select {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    @media (min-width: 580px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+      }
+    }
+
+    .product-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .product-card__media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background-color: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .product-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-card__tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .product-card__body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 9px;
+    }
+
+    .product-card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-card__title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .product-card__price {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .product-card__meta {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .sole-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sole-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background-color: var(--bg);
+      color: var(--ink-soft);
+    }
+
+    .sole-pill.is-selected {
+      border-color: var(--ink);
+      background-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .sole-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .product-card__desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin: 0;
+      flex: 1;
+    }
+
+    .product-card__fit-note {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 0;
+      padding: 7px 9px;
+      background-color: var(--bg);
+      border-radius: var(--radius-sm);
+    }
+
+    .product-card__controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .size-select {
+      height: 36px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 500;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      min-width: 0;
+    }
+
+    /* =========================================================================
+       10. FIT & SOLES EDITORIAL SECTION
+       ========================================================================= */
+    .split-feature {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: 860px) {
+      .split-feature {
+        grid-template-columns: 1fr 1.1fr;
+        align-items: stretch;
+      }
+    }
+
+    .split-feature__media {
+      min-height: 280px;
+      background-color: var(--surface-alt);
+    }
+
+    .split-feature__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .split-feature__body {
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    @media (min-width: 860px) {
+      .split-feature__body {
+        padding: 40px 44px;
+      }
+    }
+
+    .split-feature__eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .split-feature__title {
+      font-size: clamp(20px, 2.4vw, 25px);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .fit-notes {
+      margin: 2px 0;
+      padding: 15px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      display: grid;
+      gap: 9px;
+    }
+
+    .fit-notes__row {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    /* =========================================================================
+       11. NEWSLETTER & FOOTER
+       ========================================================================= */
+    .newsletter-band {
+      background-color: var(--ink);
+      color: #FFFFFF;
+      padding: 56px 0;
+    }
+
+    .newsletter-band__inner {
+      max-width: 580px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .newsletter-band__title {
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+
+    .newsletter-band__copy {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0 0 24px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .newsletter-form {
+        flex-direction: row;
+      }
+    }
+
+    .newsletter-input {
+      flex: 1;
+      height: 46px;
+      padding: 0 14px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-sm);
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+
+    .newsletter-input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .newsletter-status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #D9E8DC;
+      min-height: 20px;
+    }
+
+    .site-footer {
+      background-color: var(--ink);
+      color: rgba(255, 255, 255, 0.76);
+      border-top: 1px solid var(--line-dark);
+      padding: 48px 0 32px;
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    @media (min-width: 640px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      }
+    }
+
+    .footer-heading {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin: 0 0 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* =========================================================================
+       12. CART DRAWER & SIZING MODAL
+       ========================================================================= */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(21, 21, 21, 0.54);
+    }
+
+    .backdrop[hidden] {
+      display: none;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .cart-drawer[hidden] {
+      display: none;
+    }
+
+    .cart-drawer__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .cart-drawer__title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: inherit;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn--dark {
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .delivery-meter {
+      padding: 14px 20px;
+      background-color: #1E1E1C;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .delivery-meter__text {
+      font-size: 12px;
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+
+    .delivery-meter__track {
+      height: 5px;
+      background-color: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .delivery-meter__fill {
+      height: 100%;
+      width: 0%;
+      background-color: #FFFFFF;
+      transition: width 0.35s ease, background-color 0.35s ease;
+    }
+
+    .delivery-meter.is-unlocked .delivery-meter__fill {
+      background-color: #67B47B;
+    }
+
+    .cart-drawer__body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 36px 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .cart-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .cart-item__img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+    }
+
+    .cart-item__title {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 2px;
+    }
+
+    .cart-item__meta {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0 0 8px;
+    }
+
+    .cart-item__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-sm);
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      background: transparent;
+      border: 0;
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+
+    .qty-val {
+      min-width: 26px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .remove-link {
+      background: transparent;
+      border: 0;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 11px;
+      text-decoration: underline;
+    }
+
+    .cart-addon {
+      margin-top: 18px;
+      padding: 12px;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-sm);
+      background-color: #1B1B19;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-drawer__footer {
+      padding: 18px 20px 22px;
+      border-top: 1px solid var(--line-dark);
+      background-color: #121210;
+    }
+
+    .cart-subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .cart-subtotal-val {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .cart-note {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .checkout-feedback {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #CBE8D2;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    .modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 80;
+      width: calc(100% - 32px);
+      max-width: 580px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box[hidden] {
+      display: none;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+
+    .size-table th,
+    .size-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .size-table th {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background-color: var(--bg);
+    }
+  </style>
+</head>
+<body>
+  <!-- Cycling Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="announcement-bar__inner">
+      <button type="button" class="announcement-bar__btn" id="prevAnnouncement" aria-label="Previous announcement">&lsaquo;</button>
+      <p class="announcement-bar__text" id="announcementText">Free courier delivery across South Africa on orders over R1,200</p>
+      <button type="button" class="announcement-bar__btn" id="nextAnnouncement" aria-label="Next announcement">&rsaquo;</button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <button type="button" class="icon-btn mobile-menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu">
+        <span>Menu</span>
+      </button>
+
+      <a href="#top" class="brand-logo" aria-label="Kalahari and Karoo Home">
+        <span class="brand-logo__name">Kalahari &amp; Karoo</span>
+        <span class="brand-logo__sub">Veldskoene &middot; South Africa</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#categories" class="nav-link">Collections</a></li>
+          <li><a href="#bestsellers" class="nav-link" data-filter-jump="all">All Vellies</a></li>
+          <li><a href="#bestsellers" class="nav-link" data-filter-jump="Men's Vellies">Men's</a></li>
+          <li><a href="#bestsellers" class="nav-link" data-filter-jump="Women's Vellies">Women's</a></li>
+          <li><a href="#bestsellers" class="nav-link" data-filter-jump="Bush & Trail">Bush &amp; Trail</a></li>
+          <li><a href="#bestsellers" class="nav-link" data-filter-jump="Care & Laces">Care &amp; Laces</a></li>
+          <li><a href="#craft-fit" class="nav-link">Fit &amp; Soles</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="searchToggleBtn" aria-expanded="false" aria-controls="searchDrawer">
+          <span>Search</span>
+        </button>
+        <button type="button" class="icon-btn" id="openSizeModalBtn">
+          <span>Fit Guide</span>
+        </button>
+        <button type="button" class="icon-btn" id="cartOpenBtn" aria-controls="cartDrawer">
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Drawer -->
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <div class="container">
+        <form class="search-form" id="searchForm">
+          <label for="searchInput" class="sr-only">Search vellies by leather, sole, or style</label>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search Kudu, Crazy Horse, Nubuck, suede, crepe, rawhide-style, or coloured soles..." />
+          <button type="submit" class="btn btn--sm">Search</button>
+          <button type="button" class="btn btn--outline btn--sm" id="clearSearchBtn">Reset</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobile navigation">
+      <ul class="mobile-nav__list">
+        <li><a href="#categories" class="mobile-nav__link">Collections</a></li>
+        <li><a href="#bestsellers" class="mobile-nav__link" data-filter-jump="all">All Vellies</a></li>
+        <li><a href="#bestsellers" class="mobile-nav__link" data-filter-jump="Men's Vellies">Men's Vellies</a></li>
+        <li><a href="#bestsellers" class="mobile-nav__link" data-filter-jump="Women's Vellies">Women's Vellies</a></li>
+        <li><a href="#bestsellers" class="mobile-nav__link" data-filter-jump="Bush & Trail">Bush &amp; Trail</a></li>
+        <li><a href="#bestsellers" class="mobile-nav__link" data-filter-jump="Care & Laces">Care &amp; Laces</a></li>
+        <li><a href="#craft-fit" class="mobile-nav__link">Fit &amp; Soles</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" aria-label="Featured Kalahari and Karoo veldskoene">
+    <div class="container hero__content">
+      <p class="hero__eyebrow">Centurion Workshop &middot; Nationwide South African Courier</p>
+      <h1 class="hero__title">VELLIES CRAFTED FOR STOEP, BUSH &amp; CITY</h1>
+      <p class="hero__copy">
+        Handstitched Kudu, Crazy Horse, Nubuck, and suede veldskoene paired with natural crepe, rawhide-style, and coloured soles — available ready-to-dispatch or custom made-to-order.
+      </p>
+      <div class="hero__actions">
+        <a href="#bestsellers" class="btn btn--light">SHOP VELLIES</a>
+        <button type="button" class="btn btn--ghost-light" id="heroSizeBtn">CHECK UK / SA FIT</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Column Trust Strip -->
+  <section class="trust-bar" aria-label="Workshop and courier guarantees">
+    <div class="container trust-bar__grid">
+      <div class="trust-item">
+        <span class="trust-item__dot" aria-hidden="true"></span>
+        <div>
+          <p class="trust-item__title">Centurion &amp; SA Courier</p>
+          <p class="trust-item__desc">Next-day Gauteng dispatch; 2&ndash;4 business days nationwide.</p>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <span class="trust-item__dot" aria-hidden="true"></span>
+        <div>
+          <p class="trust-item__title">Free Delivery Over R1,200</p>
+          <p class="trust-item__desc">Flat R85 SA courier rate on orders below R1,200.</p>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <span class="trust-item__dot" aria-hidden="true"></span>
+        <div>
+          <p class="trust-item__title">Authentic Hides &amp; Soles</p>
+          <p class="trust-item__desc">Kudu, Crazy Horse, Nubuck &amp; suede with crepe or coloured soles.</p>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <span class="trust-item__dot" aria-hidden="true"></span>
+        <div>
+          <p class="trust-item__title">Easy UK/SA Size Swaps</p>
+          <p class="trust-item__desc">14-day size exchanges on unworn workshop-ready pairs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by Collection -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-header__title">Shop by Collection</h2>
+        <hr class="section-header__rule" />
+        <p class="section-header__sub">Select a collection or availability option to filter our current workshop selection.</p>
+      </div>
+
+      <div class="category-grid">
+        <a href="#bestsellers" class="category-card" data-filter-jump="Men's Vellies">
+          <img class="category-card__img" src="https://placehold.co/600x750/493628/FFFFFF?text=Men's+Vellies" alt="Men's Vellies" />
+          <div class="category-card__scrim">
+            <h3 class="category-card__label">Men's Vellies</h3>
+            <span class="category-card__meta">Kudu &amp; Crazy Horse</span>
+          </div>
+        </a>
+
+        <a href="#bestsellers" class="category-card" data-filter-jump="Women's Vellies">
+          <img class="category-card__img" src="https://placehold.co/600x750/75563E/FFFFFF?text=Women's+Vellies" alt="Women's Vellies" />
+          <div class="category-card__scrim">
+            <h3 class="category-card__label">Women's Vellies</h3>
+            <span class="category-card__meta">Nubuck &amp; Suede</span>
+          </div>
+        </a>
+
+        <a href="#bestsellers" class="category-card" data-filter-jump="Bush & Trail">
+          <img class="category-card__img" src="https://placehold.co/600x750/323B2E/FFFFFF?text=Bush+%26+Trail" alt="Bush and Trail Vellies" />
+          <div class="category-card__scrim">
+            <h3 class="category-card__label">Bush &amp; Trail</h3>
+            <span class="category-card__meta">High-ankle &amp; trail grip</span>
+          </div>
+        </a>
+
+        <a href="#bestsellers" class="category-card" data-filter-jump="Coloured & Crepe Soles">
+          <img class="category-card__img" src="https://placehold.co/600x750/6C362B/FFFFFF?text=Coloured+%26+Crepe+Soles" alt="Coloured and Crepe Soles" />
+          <div class="category-card__scrim">
+            <h3 class="category-card__label">Coloured &amp; Crepe Soles</h3>
+            <span class="category-card__meta">Crepe, rawhide &amp; colour</span>
+          </div>
+        </a>
+
+        <a href="#bestsellers" class="category-card" data-filter-jump="mto">
+          <img class="category-card__img" src="https://placehold.co/600x750/584231/FFFFFF?text=Made-to-Order" alt="Made-to-Order Vellies" />
+          <div class="category-card__scrim">
+            <h3 class="category-card__label">Made-to-Order</h3>
+            <span class="category-card__meta">Custom sole pairings</span>
+          </div>
+        </a>
+
+        <a href="#bestsellers" class="category-card" data-filter-jump="Care & Laces">
+          <img class="category-card__img" src="https://placehold.co/600x750/2C2824/FFFFFF?text=Care+%26+Laces" alt="Care and Laces" />
+          <div class="category-card__scrim">
+            <h3 class="category-card__label">Care &amp; Laces</h3>
+            <span class="category-card__meta">Beeswax balm &amp; laces</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog: Category Pills, Availability Filter, Sort & 8 Products -->
+  <section class="section" id="bestsellers" style="padding-top:12px;">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-header__title">Vellies &amp; Workshop Essentials</h2>
+        <hr class="section-header__rule" />
+        <p class="section-header__sub">Choose a sole or colour option, pick your UK/SA size, and add straight to your cart.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filter-pills" id="filterPills" role="group" aria-label="Filter by collection">
+          <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="Men's Vellies">Men's Vellies</button>
+          <button type="button" class="filter-pill" data-filter="Women's Vellies">Women's Vellies</button>
+          <button type="button" class="filter-pill" data-filter="Bush & Trail">Bush &amp; Trail</button>
+          <button type="button" class="filter-pill" data-filter="Coloured & Crepe Soles">Coloured &amp; Crepe Soles</button>
+          <button type="button" class="filter-pill" data-filter="Care & Laces">Care &amp; Laces</button>
+        </div>
+
+        <div class="toolbar-right">
+          <button type="button" class="fit-link-btn" id="toolbarSizeBtn">UK / SA Fit Guide</button>
+          <label for="sortSelect" class="sr-only">Sort products</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dispatch-subbar">
+        <div class="dispatch-tabs" id="dispatchTabs" role="group" aria-label="Filter by dispatch availability">
+          <button type="button" class="dispatch-tab is-active" data-dispatch="all">All</button>
+          <button type="button" class="dispatch-tab" data-dispatch="ready">Ready to Dispatch</button>
+          <button type="button" class="dispatch-tab" data-dispatch="mto">Made-to-Order</button>
+        </div>
+        <span id="resultsCountText">Showing 8 items</span>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- UK / SA Fit, Hides & Sole Construction Overview -->
+  <section class="section" id="craft-fit" style="padding-top:12px;">
+    <div class="container">
+      <div class="split-feature">
+        <div class="split-feature__media">
+          <img
+            class="split-feature__img"
+            src="https://placehold.co/900x760/493729/F5F2ED?text=Kudu+%2C+Crazy+Horse+%2C+Nubuck+%26+Suede"
+            alt="South African Kudu, Crazy Horse, Nubuck and suede vellies"
+          />
+        </div>
+        <div class="split-feature__body">
+          <p class="split-feature__eyebrow">UK / SA Sizing &amp; Leather Break-In</p>
+          <h2 class="split-feature__title">How Your Vellies Mould Over 7&ndash;14 Days</h2>
+          <p style="margin:0;color:var(--ink-soft);">
+            Traditional South African veldskoene use natural hides and flexible sole compounds that adapt to your foot shape with regular wear.
+          </p>
+
+          <div class="fit-notes">
+            <div class="fit-notes__row">
+              <strong>UK / SA Sizing:</strong> South African sizes match UK shoe sizes. Between sizes or pairing with thicker socks? Choose the next full UK/SA size up.
+            </div>
+            <div class="fit-notes__row">
+              <strong>Days 1&ndash;7 (Initial Moulding):</strong> Expect a firm, structured feel across the vamp and heel as Kudu, Crazy Horse, Nubuck, or suede begins flexing with your stride.
+            </div>
+            <div class="fit-notes__row">
+              <strong>Days 7&ndash;14 (Settled Comfort):</strong> The upper relaxes around your foot contours while the natural crepe, rawhide-style, or coloured sole settles into your gait.
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:4px;">
+            <button type="button" class="btn" id="openSizeModalFromStory">Open UK / SA Size Chart</button>
+            <a href="#bestsellers" class="btn btn--outline">Browse All 8 Items</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Sign-Up -->
+  <section class="newsletter-band" aria-label="Workshop batch newsletter">
+    <div class="container newsletter-band__inner">
+      <h2 class="newsletter-band__title">Centurion Workshop Dispatch</h2>
+      <p class="newsletter-band__copy">
+        Get notified when small-batch Kudu, Crazy Horse, Nubuck, suede, and coloured-sole runs are ready.
+      </p>
+      <form class="newsletter-form" id="newsletterForm">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input
+          type="email"
+          id="newsletterEmail"
+          class="newsletter-input"
+          placeholder="Enter your email address"
+          required
+        />
+        <button type="submit" class="btn btn--light">Subscribe</button>
+      </form>
+      <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-heading">Kalahari &amp; Karoo</p>
+          <p style="margin:0 0 10px;line-height:1.6;">
+            Handstitched South African veldskoene in Kudu, Crazy Horse, Nubuck, and suede with crepe, rawhide-style, and coloured soles.
+          </p>
+          <p style="margin:0;color:rgba(255,255,255,0.6);">
+            Centurion, Gauteng, South Africa &middot; Courier nationwide.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">Shop</p>
+          <ul class="footer-links">
+            <li><a href="#bestsellers" data-filter-jump="Men's Vellies">Men's Vellies</a></li>
+            <li><a href="#bestsellers" data-filter-jump="Women's Vellies">Women's Vellies</a></li>
+            <li><a href="#bestsellers" data-filter-jump="Bush & Trail">Bush &amp; Trail</a></li>
+            <li><a href="#bestsellers" data-filter-jump="Coloured & Crepe Soles">Coloured &amp; Crepe Soles</a></li>
+            <li><a href="#bestsellers" data-filter-jump="Care & Laces">Care &amp; Laces</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Fit &amp; Delivery</p>
+          <ul class="footer-links">
+            <li><a href="#craft-fit" id="footerSizeLink">UK / SA Size Chart</a></li>
+            <li><a href="#craft-fit">7&ndash;14 Day Break-In Guide</a></li>
+            <li><a href="#bestsellers">Free SA Courier Over R1,200 (R85 Flat Rate)</a></li>
+            <li><a href="#bestsellers">14-Day Unworn Size Exchanges</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Workshop &amp; Policies</p>
+          <ul class="footer-links">
+            <li><a href="#top">Centurion Workshop, Gauteng, ZA</a></li>
+            <li><a href="#bestsellers">Ready-to-Dispatch &amp; Made-to-Order Terms</a></li>
+            <li><a href="#bestsellers" id="footerCartLink">View Cart &amp; Checkout Summary</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Kalahari &amp; Karoo. All prices in South African Rand (ZAR).</span>
+        <span>Centurion, Gauteng, South Africa</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title" id="cartDrawerTitle">Your Cart</h2>
+      <button type="button" class="close-btn" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="delivery-meter" id="deliveryMeter">
+      <p class="delivery-meter__text" id="deliveryMeterText">
+        Add <strong>R 1,200</strong> for free SA courier delivery
+      </p>
+      <div class="delivery-meter__track" aria-hidden="true">
+        <div class="delivery-meter__fill" id="deliveryMeterFill"></div>
+      </div>
+    </div>
+
+    <div class="cart-drawer__body" id="cartDrawerBody"></div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <span class="cart-subtotal-val" id="cartSubtotal">R 0</span>
+      </div>
+      <div class="cart-subtotal-row" style="font-size:13px;color:rgba(255,255,255,0.72);margin-bottom:10px;">
+        <span>SA Courier Delivery</span>
+        <span id="cartShippingCost">R 0</span>
+      </div>
+      <div class="cart-subtotal-row" style="border-top:1px solid var(--line-dark);padding-top:10px;margin-bottom:8px;">
+        <strong>Total</strong>
+        <strong class="cart-subtotal-val" id="cartGrandTotal">R 0</strong>
+      </div>
+      <p class="cart-note">
+        Free SA courier over R1,200; R85 flat rate below R1,200. Dispatched from Centurion, Gauteng.
+      </p>
+      <button type="button" class="btn btn--light btn--full" id="checkoutBtn">Checkout</button>
+      <p class="checkout-feedback" id="checkoutFeedback" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- UK / SA Sizing & Break-In Modal -->
+  <div class="modal-box" id="sizeModal" role="dialog" aria-modal="true" aria-labelledby="sizeModalTitle" hidden>
+    <div class="modal-header">
+      <h2 class="modal-title" id="sizeModalTitle">UK / SA Sizing &amp; Leather Break-In Guide</h2>
+      <button type="button" class="close-btn close-btn--dark" id="sizeModalCloseBtn" aria-label="Close sizing guide">&times;</button>
+    </div>
+
+    <p style="margin:0 0 10px;font-size:13px;color:var(--ink-soft);">
+      <strong>Foot-length tip:</strong> Stand with your heel against a wall on a piece of paper, mark your longest toe, and measure in centimetres. Add ~0.4 cm if you prefer roomier toe space or thicker socks.
+    </p>
+
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>UK / SA</th>
+          <th>EU</th>
+          <th>Foot Length</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>UK/SA 4</td><td>37</td><td>23.5 cm</td></tr>
+        <tr><td>UK/SA 5</td><td>38</td><td>24.3 cm</td></tr>
+        <tr><td>UK/SA 6</td><td>39&ndash;40</td><td>25.1 cm</td></tr>
+        <tr><td>UK/SA 7</td><td>41</td><td>25.9 cm</td></tr>
+        <tr><td>UK/SA 8</td><td>42</td><td>26.7 cm</td></tr>
+        <tr><td>UK/SA 9</td><td>43</td><td>27.5 cm</td></tr>
+        <tr><td>UK/SA 10</td><td>44&ndash;45</td><td>28.3 cm</td></tr>
+        <tr><td>UK/SA 11</td><td>46</td><td>29.1 cm</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin:0 0 18px;font-size:13px;color:var(--muted);">
+      <strong>Break-in (7&ndash;14 days):</strong> Kudu, Crazy Horse, Nubuck, and suede uppers start supportive and mould to your foot over the first 7&ndash;14 days of wear. Brush Nubuck and suede with a soft suede brush; condition smooth/pull-up hides lightly with beeswax balm.
+    </p>
+
+    <button type="button" class="btn btn--full" id="sizeModalDoneBtn">Close Fit Guide</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // STORE CONSTANTS & 8-ITEM SOUTH AFRICAN VELLIES CATALOG
+      // =====================================================================
+      const FREE_DELIVERY_THRESHOLD = 1200;
+      const FLAT_COURIER_RATE = 85;
+
+      const ANNOUNCEMENTS = [
+        'Free courier delivery across South Africa on orders over R1,200 \u00b7 R85 flat rate below R1,200',
+        'Centurion workshop dispatch: Ready-to-dispatch pairs & custom made-to-order vellies',
+        'Kudu, Crazy Horse, Nubuck & suede \u00b7 Natural crepe, rawhide-style & coloured soles'
+      ];
+
+      const CARE_ADDON_ID = 'beeswax-balm-tin';
+
+      const PRODUCTS = [
+        {
+          id: 'kudu-veldt-low',
+          name: 'Kudu Low Velskoen',
+          category: "Men's Vellies",
+          dispatchType: 'ready',
+          dispatchLabel: 'Ready to Dispatch',
+          hideAndSole: 'Kudu \u00b7 Natural Crepe',
+          price: 1290,
+          badge: 'Ready to Dispatch',
+          sizes: ['UK/SA 6', 'UK/SA 7', 'UK/SA 8', 'UK/SA 9', 'UK/SA 10', 'UK/SA 11'],
+          soles: [
+            { name: 'Natural Crepe', color: '#D2B48C' },
+            { name: 'Rawhide-Style', color: '#9E7B56' },
+            { name: 'Charcoal', color: '#343434' }
+          ],
+          fitNote: 'True to UK/SA size; Kudu softens noticeably across days 7\u201314.',
+          image: 'https://placehold.co/640x480/523D2C/FFFFFF?text=Kudu+Low+Velskoen',
+          description: 'Supple Kudu upper with organic grain and flexible crepe comfort for stoep and city.'
+        },
+        {
+          id: 'crazy-horse-mid',
+          name: 'Crazy Horse Mid Bush Velskoen',
+          category: 'Bush & Trail',
+          dispatchType: 'ready',
+          dispatchLabel: 'Ready to Dispatch',
+          hideAndSole: 'Crazy Horse \u00b7 Rawhide-Style',
+          price: 1360,
+          badge: 'Ready to Dispatch',
+          sizes: ['UK/SA 7', 'UK/SA 8', 'UK/SA 9', 'UK/SA 10', 'UK/SA 11'],
+          soles: [
+            { name: 'Rawhide-Style', color: '#9E7B56' },
+            { name: 'Black', color: '#1A1A1A' },
+            { name: 'Forest Green', color: '#2E5C39' }
+          ],
+          fitNote: 'Mid-cut ankle support; size up if between UK/SA sizes with thick socks.',
+          image: 'https://placehold.co/640x480/3E2C1E/FFFFFF?text=Crazy+Horse+Mid',
+          description: 'Pull-up Crazy Horse hide that builds character with every bush walk and road trip.'
+        },
+        {
+          id: 'nubuck-ladies-classic',
+          name: 'Koppie Nubuck Women\u2019s Velskoen',
+          category: "Women's Vellies",
+          dispatchType: 'ready',
+          dispatchLabel: 'Ready to Dispatch',
+          hideAndSole: 'Nubuck \u00b7 Tan / Crepe',
+          price: 1160,
+          badge: 'Ready to Dispatch',
+          sizes: ['UK/SA 4', 'UK/SA 5', 'UK/SA 6', 'UK/SA 7', 'UK/SA 8'],
+          soles: [
+            { name: 'Natural Crepe', color: '#D2B48C' },
+            { name: 'Tan', color: '#B87B4B' },
+            { name: 'Crimson Red', color: '#8F2D24' }
+          ],
+          fitNote: 'Soft Nubuck upper adapts smoothly over the first 7\u201310 wears.',
+          image: 'https://placehold.co/640x480/77573F/FFFFFF?text=Koppie+Nubuck',
+          description: 'Velvety Nubuck velskoen tailored for effortless everyday wear from morning coffee to weekend markets.'
+        },
+        {
+          id: 'suede-red-sole',
+          name: 'Dune Suede Crimson Sole Velskoen',
+          category: 'Coloured & Crepe Soles',
+          dispatchType: 'ready',
+          dispatchLabel: 'Ready to Dispatch',
+          hideAndSole: 'Suede \u00b7 Crimson Red Sole',
+          price: 1240,
+          badge: 'Coloured Sole',
+          sizes: ['UK/SA 5', 'UK/SA 6', 'UK/SA 7', 'UK/SA 8', 'UK/SA 9', 'UK/SA 10'],
+          soles: [
+            { name: 'Crimson Red', color: '#8F2D24' },
+            { name: 'Natural Crepe', color: '#D2B48C' },
+            { name: 'Charcoal', color: '#343434' }
+          ],
+          fitNote: 'Matches standard UK/SA sizing; brush gently with a suede brush.',
+          image: 'https://placehold.co/640x480/6A3A2E/FFFFFF?text=Suede+%26+Crimson+Sole',
+          description: 'Soft suede upper paired with a distinctive crimson sole for smart-casual SA style.'
+        },
+        {
+          id: 'kudu-green-sole-mto',
+          name: 'Berg Kudu Forest Sole Velskoen',
+          category: 'Coloured & Crepe Soles',
+          dispatchType: 'mto',
+          dispatchLabel: 'Made-to-Order',
+          hideAndSole: 'Kudu \u00b7 Forest Green Sole',
+          price: 1420,
+          badge: 'Made-to-Order',
+          sizes: ['UK/SA 6', 'UK/SA 7', 'UK/SA 8', 'UK/SA 9', 'UK/SA 10', 'UK/SA 11'],
+          soles: [
+            { name: 'Forest Green', color: '#2E5C39' },
+            { name: 'Rawhide-Style', color: '#9E7B56' },
+            { name: 'Natural Crepe', color: '#D2B48C' }
+          ],
+          fitNote: 'Stitched to order in Centurion; moulds to your foot over 7\u201314 days.',
+          image: 'https://placehold.co/640x480/324234/FFFFFF?text=Berg+Kudu+Green+Sole',
+          description: 'Wild Kudu upper custom-paired with a forest green or rawhide-style sole.'
+        },
+        {
+          id: 'crazy-horse-high-mto',
+          name: 'Karoo High-Cut Crazy Horse Boot',
+          category: 'Bush & Trail',
+          dispatchType: 'mto',
+          dispatchLabel: 'Made-to-Order',
+          hideAndSole: 'Crazy Horse \u00b7 Charcoal Sole',
+          price: 1490,
+          badge: 'Made-to-Order',
+          sizes: ['UK/SA 7', 'UK/SA 8', 'UK/SA 9', 'UK/SA 10', 'UK/SA 11'],
+          soles: [
+            { name: 'Charcoal', color: '#343434' },
+            { name: 'Black', color: '#1A1A1A' },
+            { name: 'Rawhide-Style', color: '#9E7B56' }
+          ],
+          fitNote: 'Snug ankle profile during break-in; ideal for outdoor & winter wear.',
+          image: 'https://placehold.co/640x480/2B221A/FFFFFF?text=High-Cut+Crazy+Horse',
+          description: 'Tall handstitched velskoen in rich Crazy Horse leather with a durable charcoal sole.'
+        },
+        {
+          id: 'beeswax-balm-tin',
+          name: 'Centurion Beeswax Leather Balm',
+          category: 'Care & Laces',
+          dispatchType: 'ready',
+          dispatchLabel: 'Ready to Dispatch',
+          hideAndSole: 'Beeswax Balm \u00b7 100 ml Tin',
+          price: 120,
+          badge: 'Care Essential',
+          sizes: ['100 ml Tin'],
+          soles: [
+            { name: 'Neutral Beeswax', color: '#E2C07D' }
+          ],
+          fitNote: 'Apply a thin coat to Kudu or Crazy Horse; avoid on suede.',
+          image: 'https://placehold.co/640x480/383129/FFFFFF?text=Beeswax+Balm+100ml',
+          description: 'Nourishing beeswax balm to condition smooth and pull-up vellie hides.'
+        },
+        {
+          id: 'braided-rawhide-laces',
+          name: 'Braided Vellie Replacement Laces',
+          category: 'Care & Laces',
+          dispatchType: 'ready',
+          dispatchLabel: 'Ready to Dispatch',
+          hideAndSole: 'Braided Laces \u00b7 Pair',
+          price: 85,
+          badge: 'Ready to Dispatch',
+          sizes: ['90 cm Pair'],
+          soles: [
+            { name: 'Tan', color: '#B87B4B' },
+            { name: 'Black', color: '#1A1A1A' },
+            { name: 'Forest Green', color: '#2E5C39' }
+          ],
+          fitNote: 'Fits standard 2-eyelet and 3-eyelet South African vellies.',
+          image: 'https://placehold.co/640x480/262320/FFFFFF?text=Vellie+Laces',
+          description: 'Strong replacement laces in classic and coloured options for refreshing your pair.'
+        }
+      ];
+
+      // =====================================================================
+      // STATE
+      // =====================================================================
+      const state = {
+        announcementIndex: 0,
+        activeCategory: 'all',
+        dispatchFilter: 'all',
+        searchQuery: '',
+        sortBy: 'featured',
+        selectedSoles: {},
+        cart: []
+      };
+
+      PRODUCTS.forEach(function (prod) {
+        state.selectedSoles[prod.id] = prod.soles[0].name;
+      });
+
+      // =====================================================================
+      // DOM ELEMENTS
+      // =====================================================================
+      const announcementText = document.getElementById('announcementText');
+      const prevAnnouncementBtn = document.getElementById('prevAnnouncement');
+      const nextAnnouncementBtn = document.getElementById('nextAnnouncement');
+
+      const searchToggleBtn = document.getElementById('searchToggleBtn');
+      const searchDrawer = document.getElementById('searchDrawer');
+      const searchForm = document.getElementById('searchForm');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+
+      const filterPills = document.getElementById('filterPills');
+      const dispatchTabs = document.querySelectorAll('#dispatchTabs .dispatch-tab');
+      const resultsCountText = document.getElementById('resultsCountText');
+      const sortSelect = document.getElementById('sortSelect');
+      const productGrid = document.getElementById('productGrid');
+
+      const backdrop = document.getElementById('backdrop');
+      const cartOpenBtn = document.getElementById('cartOpenBtn');
+      const cartCloseBtn = document.getElementById('cartCloseBtn');
+      const cartDrawer = document.getElementById('cartDrawer');
+      const cartDrawerBody = document.getElementById('cartDrawerBody');
+      const cartCountEl = document.getElementById('cartCount');
+      const cartSubtotalEl = document.getElementById('cartSubtotal');
+      const cartShippingCostEl = document.getElementById('cartShippingCost');
+      const cartGrandTotalEl = document.getElementById('cartGrandTotal');
+      const deliveryMeter = document.getElementById('deliveryMeter');
+      const deliveryMeterText = document.getElementById('deliveryMeterText');
+      const deliveryMeterFill = document.getElementById('deliveryMeterFill');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const checkoutFeedback = document.getElementById('checkoutFeedback');
+
+      const sizeModal = document.getElementById('sizeModal');
+      const sizeModalCloseBtn = document.getElementById('sizeModalCloseBtn');
+      const sizeModalDoneBtn = document.getElementById('sizeModalDoneBtn');
+
+      const newsletterForm = document.getElementById('newsletterForm');
+      const newsletterEmail = document.getElementById('newsletterEmail');
+      const newsletterStatus = document.getElementById('newsletterStatus');
+
+      function formatZAR(amount) {
+        return 'R ' + Number(amount).toLocaleString('en-ZA');
+      }
+
+      // =====================================================================
+      // ANNOUNCEMENTS
+      // =====================================================================
+      function renderAnnouncement() {
+        announcementText.textContent = ANNOUNCEMENTS[state.announcementIndex];
+      }
+
+      prevAnnouncementBtn.addEventListener('click', function () {
+        state.announcementIndex = (state.announcementIndex - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
+        renderAnnouncement();
+      });
+
+      nextAnnouncementBtn.addEventListener('click', function () {
+        state.announcementIndex = (state.announcementIndex + 1) % ANNOUNCEMENTS.length;
+        renderAnnouncement();
+      });
+
+      // =====================================================================
+      // SEARCH & MOBILE MENU
+      // =====================================================================
+      searchToggleBtn.addEventListener('click', function () {
+        const willOpen = searchDrawer.hasAttribute('hidden');
+        if (willOpen) {
+          searchDrawer.removeAttribute('hidden');
+          searchToggleBtn.setAttribute('aria-expanded', 'true');
+          searchInput.focus();
+        } else {
+          searchDrawer.setAttribute('hidden', '');
+          searchToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.searchQuery = searchInput.value.trim().toLowerCase();
+        renderProducts();
+        document.getElementById('bestsellers').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        state.searchQuery = '';
+        state.activeCategory = 'all';
+        state.dispatchFilter = 'all';
+        syncFilterButtons();
+        renderProducts();
+      });
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const willOpen = mobileNav.hasAttribute('hidden');
+        if (willOpen) {
+          mobileNav.removeAttribute('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileNav.setAttribute('hidden', '');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // =====================================================================
+      // FILTERING, SORTING & PRODUCT RENDERING
+      // =====================================================================
+      function syncFilterButtons() {
+        filterPills.querySelectorAll('.filter-pill').forEach(function (pill) {
+          pill.classList.toggle('is-active', pill.dataset.filter === state.activeCategory);
+        });
+        dispatchTabs.forEach(function (tab) {
+          tab.classList.toggle('is-active', tab.dataset.dispatch === state.dispatchFilter);
+        });
+      }
+
+      function applyJumpTarget(target) {
+        if (target === 'mto') {
+          state.activeCategory = 'all';
+          state.dispatchFilter = 'mto';
+        } else {
+          state.activeCategory = target || 'all';
+          state.dispatchFilter = 'all';
+        }
+        syncFilterButtons();
+        renderProducts();
+      }
+
+      filterPills.addEventListener('click', function (e) {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        state.activeCategory = pill.dataset.filter;
+        syncFilterButtons();
+        renderProducts();
+      });
+
+      dispatchTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          state.dispatchFilter = tab.dataset.dispatch;
+          syncFilterButtons();
+          renderProducts();
+        });
+      });
+
+      sortSelect.addEventListener('change', function () {
+        state.sortBy = sortSelect.value;
+        renderProducts();
+      });
+
+      document.querySelectorAll('[data-filter-jump]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          applyJumpTarget(el.getAttribute('data-filter-jump'));
+          mobileNav.setAttribute('hidden', '');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      function getFilteredProducts() {
+        let list = PRODUCTS.filter(function (item) {
+          const catOk = state.activeCategory === 'all' || item.category === state.activeCategory;
+          if (!catOk) return false;
+
+          const dispatchOk = state.dispatchFilter === 'all' || item.dispatchType === state.dispatchFilter;
+          if (!dispatchOk) return false;
+
+          if (!state.searchQuery) return true;
+          const solesString = item.soles.map(function (s) { return s.name; }).join(' ');
+          const haystack = (
+            item.name + ' ' +
+            item.category + ' ' +
+            item.hideAndSole + ' ' +
+            item.dispatchLabel + ' ' +
+            solesString + ' ' +
+            item.description + ' ' +
+            item.fitNote
+          ).toLowerCase();
+          return haystack.indexOf(state.searchQuery) !== -1;
+        });
+
+        if (state.sortBy === 'price-asc') {
+          list = list.slice().sort(function (a, b) { return a.price - b.price; });
+        } else if (state.sortBy === 'price-desc') {
+          list = list.slice().sort(function (a, b) { return b.price - a.price; });
+        } else if (state.sortBy === 'name-asc') {
+          list = list.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+        }
+
+        return list;
+      }
+
+      function renderProducts() {
+        const items = getFilteredProducts();
+        resultsCountText.textContent =
+          items.length === 1 ? 'Showing 1 item' : 'Showing ' + items.length + ' items';
+
+        if (!items.length) {
+          productGrid.innerHTML =
+            '<div style="grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;text-align:center;">' +
+              '<p style="margin:0 0 12px;font-weight:500;">No vellies matched your current filter or search.</p>' +
+              '<button type="button" class="btn btn--outline btn--sm" id="resetFiltersEmptyBtn">Reset Filters</button>' +
+            '</div>';
+          const resetBtn = document.getElementById('resetFiltersEmptyBtn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+              searchInput.value = '';
+              state.searchQuery = '';
+              state.activeCategory = 'all';
+              state.dispatchFilter = 'all';
+              syncFilterButtons();
+              renderProducts();
+            });
+          }
+          return;
+        }
+
+        productGrid.innerHTML = items.map(function (product) {
+          const activeSole = state.selectedSoles[product.id] || product.soles[0].name;
+
+          const swatchesHtml = product.soles.map(function (sole) {
+            const selected = sole.name === activeSole;
+            return (
+              '<button type="button" class="sole-pill' + (selected ? ' is-selected' : '') + '" ' +
+                'data-sole-product="' + product.id + '" data-sole-name="' + sole.name + '">' +
+                '<span class="sole-dot" style="background-color:' + sole.color + ';" aria-hidden="true"></span>' +
+                '<span>' + sole.name + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          const sizesHtml = product.sizes.map(function (sz) {
+            return '<option value="' + sz + '">' + sz + '</option>';
+          }).join('');
+
+          return (
+            '<article class="product-card" data-product-id="' + product.id + '">' +
+              '<div class="product-card__media">' +
+                '<img class="product-card__img" src="' + product.image + '" alt="' + product.name + '" loading="lazy" />' +
+                '<span class="product-card__tag">' + product.badge + '</span>' +
+              '</div>' +
+              '<div class="product-card__body">' +
+                '<div class="product-card__top">' +
+                  '<h3 class="product-card__title">' + product.name + '</h3>' +
+                  '<span class="product-card__price">' + formatZAR(product.price) + '</span>' +
+                '</div>' +
+                '<p class="product-card__meta">' + product.hideAndSole + ' &middot; ' + product.dispatchLabel + '</p>' +
+                '<div class="sole-swatches" role="group" aria-label="Sole options for ' + product.name + '">' +
+                  swatchesHtml +
+                '</div>' +
+                '<p class="product-card__desc">' + product.description + '</p>' +
+                '<p class="product-card__fit-note">' + product.fitNote + '</p>' +
+                '<div class="product-card__controls">' +
+                  '<label class="sr-only" for="size-' + product.id + '">Select size for ' + product.name + '</label>' +
+                  '<select id="size-' + product.id + '" class="size-select" data-size-select>' +
+                    sizesHtml +
+                  '</select>' +
+                  '<button type="button" class="btn btn--sm" data-add-to-cart="' + product.id + '">Add to Cart</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      productGrid.addEventListener('click', function (e) {
+        const soleBtn = e.target.closest('[data-sole-product]');
+        if (soleBtn) {
+          const prodId = soleBtn.getAttribute('data-sole-product');
+          const soleName = soleBtn.getAttribute('data-sole-name');
+          state.selectedSoles[prodId] = soleName;
+          renderProducts();
+          return;
+        }
+
+        const addBtn = e.target.closest('[data-add-to-cart]');
+        if (!addBtn) return;
+
+        const productId = addBtn.getAttribute('data-add-to-cart');
+        const card = addBtn.closest('.product-card');
+        const sizeSelect = card ? card.querySelector('[data-size-select]') : null;
+        const size = sizeSelect ? sizeSelect.value : 'UK/SA 8';
+        const sole = state.selectedSoles[productId] || 'Natural Crepe';
+        addToCart(productId, size, sole);
+        openCartDrawer();
+      });
+
+      // =====================================================================
+      // CART DRAWER & FREE COURIER DELIVERY METER
+      // =====================================================================
+      function addToCart(productId, size, sole) {
+        const product = PRODUCTS.find(function (p) { return p.id === productId; });
+        if (!product) return;
+
+        checkoutFeedback.textContent = '';
+        const existing = state.cart.find(function (item) {
+          return item.id === product.id && item.size === size && item.sole === sole;
+        });
+
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            id: product.id,
+            name: product.name,
+            size: size,
+            sole: sole,
+            price: product.price,
+            image: product.image,
+            qty: 1
+          });
+        }
+
+        renderCart();
+      }
+
+      function updateQty(index, delta) {
+        const item = state.cart[index];
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          state.cart.splice(index, 1);
+        }
+        renderCart();
+      }
+
+      function removeItem(index) {
+        state.cart.splice(index, 1);
+        renderCart();
+      }
+
+      function renderCart() {
+        const totalQty = state.cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+        const subtotal = state.cart.reduce(function (sum, item) { return sum + (item.price * item.qty); }, 0);
+
+        cartCountEl.textContent = String(totalQty);
+        cartSubtotalEl.textContent = formatZAR(subtotal);
+
+        const unlocked = subtotal >= FREE_DELIVERY_THRESHOLD;
+        const shipping = subtotal === 0 || unlocked ? 0 : FLAT_COURIER_RATE;
+        const total = subtotal + shipping;
+
+        cartShippingCostEl.textContent = subtotal === 0 ? formatZAR(0) : (unlocked ? 'FREE' : formatZAR(shipping));
+        cartGrandTotalEl.textContent = formatZAR(total);
+
+        const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+        deliveryMeterFill.style.width = pct + '%';
+        deliveryMeter.classList.toggle('is-unlocked', unlocked && subtotal > 0);
+
+        if (subtotal === 0) {
+          deliveryMeterText.innerHTML = 'Add <strong>' + formatZAR(FREE_DELIVERY_THRESHOLD) + '</strong> for free SA courier delivery';
+        } else if (unlocked) {
+          deliveryMeterText.innerHTML = 'Unlocked: <strong>Free SA Courier Delivery</strong>';
+        } else {
+          const remaining = FREE_DELIVERY_THRESHOLD - subtotal;
+          deliveryMeterText.innerHTML = 'Add <strong>' + formatZAR(remaining) + '</strong> more for free SA courier delivery';
+        }
+
+        const addonProduct = PRODUCTS.find(function (p) { return p.id === CARE_ADDON_ID; });
+        const addonHtml = addonProduct
+          ? (
+            '<div class="cart-addon">' +
+              '<div>' +
+                '<p style="margin:0 0 2px;font-size:12px;font-weight:600;">Quick Care Add-On: ' + addonProduct.name + '</p>' +
+                '<p style="margin:0;font-size:11.5px;color:rgba(255,255,255,0.68);">' + formatZAR(addonProduct.price) + ' &middot; 100 ml Tin</p>' +
+              '</div>' +
+              '<button type="button" class="btn btn--light btn--sm" id="cartAddonBtn">+ Add</button>' +
+            '</div>'
+          )
+          : '';
+
+        if (!state.cart.length) {
+          cartDrawerBody.innerHTML =
+            '<div class="cart-empty">' +
+              '<p style="margin:0 0 14px;">Your cart is empty.</p>' +
+              '<a href="#bestsellers" class="btn btn--light btn--sm" id="emptyCartBrowseBtn">Shop Vellies</a>' +
+            '</div>' +
+            addonHtml;
+
+          const browseBtn = document.getElementById('emptyCartBrowseBtn');
+          if (browseBtn) browseBtn.addEventListener('click', closeOverlays);
+        } else {
+          cartDrawerBody.innerHTML =
+            '<ul class="cart-items">' +
+              state.cart.map(function (item, idx) {
+                return (
+                  '<li class="cart-item">' +
+                    '<img class="cart-item__img" src="' + item.image + '" alt="' + item.name + '" />' +
+                    '<div>' +
+                      '<h3 class="cart-item__title">' + item.name + '</h3>' +
+                      '<p class="cart-item__meta">' + item.size + ' &middot; ' + item.sole + ' &middot; ' + formatZAR(item.price) + '</p>' +
+                      '<div class="cart-item__bottom">' +
+                        '<div class="qty-box">' +
+                          '<button type="button" class="qty-btn" data-qty-dec="' + idx + '" aria-label="Decrease quantity">&minus;</button>' +
+                          '<span class="qty-val">' + item.qty + '</span>' +
+                          '<button type="button" class="qty-btn" data-qty-inc="' + idx + '" aria-label="Increase quantity">+</button>' +
+                        '</div>' +
+                        '<button type="button" class="remove-link" data-remove-idx="' + idx + '">Remove</button>' +
+                      '</div>' +
+                    '</div>' +
+                  '</li>'
+                );
+              }).join('') +
+            '</ul>' +
+            addonHtml;
+        }
+
+        const addonBtn = document.getElementById('cartAddonBtn');
+        if (addonBtn && addonProduct) {
+          addonBtn.addEventListener('click', function () {
+            addToCart(addonProduct.id, addonProduct.sizes[0], addonProduct.soles[0].name);
+          });
+        }
+      }
+
+      cartDrawerBody.addEventListener('click', function (e) {
+        const dec = e.target.closest('[data-qty-dec]');
+        if (dec) {
+          updateQty(Number(dec.getAttribute('data-qty-dec')), -1);
+          return;
+        }
+        const inc = e.target.closest('[data-qty-inc]');
+        if (inc) {
+          updateQty(Number(inc.getAttribute('data-qty-inc')), 1);
+          return;
+        }
+        const rem = e.target.closest('[data-remove-idx]');
+        if (rem) {
+          removeItem(Number(rem.getAttribute('data-remove-idx')));
+        }
+      });
+
+      checkoutBtn.addEventListener('click', function () {
+        if (!state.cart.length) {
+          checkoutFeedback.textContent = 'Add an item to your cart before checking out.';
+          return;
+        }
+        const subtotal = state.cart.reduce(function (sum, item) { return sum + (item.price * item.qty); }, 0);
+        const shipping = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : FLAT_COURIER_RATE;
+        checkoutFeedback.textContent =
+          'Order preview confirmed: ' + formatZAR(subtotal + shipping) + ' (ZAR) for South African courier dispatch.';
+      });
+
+      // =====================================================================
+      // OVERLAYS (CART DRAWER & SIZING MODAL)
+      // =====================================================================
+      function openCartDrawer() {
+        sizeModal.setAttribute('hidden', '');
+        backdrop.removeAttribute('hidden');
+        cartDrawer.removeAttribute('hidden');
+        cartCloseBtn.focus();
+      }
+
+      function openSizeModal() {
+        cartDrawer.setAttribute('hidden', '');
+        backdrop.removeAttribute('hidden');
+        sizeModal.removeAttribute('hidden');
+        sizeModalCloseBtn.focus();
+      }
+
+      function closeOverlays() {
+        cartDrawer.setAttribute('hidden', '');
+        sizeModal.setAttribute('hidden', '');
+        backdrop.setAttribute('hidden', '');
+      }
+
+      cartOpenBtn.addEventListener('click', openCartDrawer);
+      cartCloseBtn.addEventListener('click', closeOverlays);
+      backdrop.addEventListener('click', closeOverlays);
+
+      document.getElementById('openSizeModalBtn').addEventListener('click', openSizeModal);
+      document.getElementById('heroSizeBtn').addEventListener('click', openSizeModal);
+      document.getElementById('toolbarSizeBtn').addEventListener('click', openSizeModal);
+      document.getElementById('openSizeModalFromStory').addEventListener('click', openSizeModal);
+      document.getElementById('footerSizeLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        openSizeModal();
+      });
+      document.getElementById('footerCartLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        openCartDrawer();
+      });
+
+      sizeModalCloseBtn.addEventListener('click', closeOverlays);
+      sizeModalDoneBtn.addEventListener('click', closeOverlays);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeOverlays();
+        }
+      });
+
+      // =====================================================================
+      // NEWSLETTER
+      // =====================================================================
+      newsletterForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = newsletterEmail.value.trim();
+        if (!email) return;
+        newsletterStatus.textContent = 'Subscribed ' + email + ' for Kalahari & Karoo workshop batch alerts.';
+        newsletterForm.reset();
+      });
+
+      // =====================================================================
+      // INITIAL RENDER
+      // =====================================================================
+      renderAnnouncement();
+      renderProducts();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
